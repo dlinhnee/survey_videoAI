@@ -321,12 +321,16 @@ def csv_text(phase='all'):
 security = HTTPBasic(auto_error=False)
 
 def require_admin(request: Request, credentials: HTTPBasicCredentials | None = Depends(security)):
-    # Local development only. Revisit access controls and HTTPS before public deployment.
-    if request.client is None or request.client.host not in ('127.0.0.1', '::1', 'localhost'):
+    allow_remote = os.getenv('ADMIN_ALLOW_REMOTE', '0') == '1'
+    is_local = request.client is not None and request.client.host in ('127.0.0.1', '::1', 'localhost')
+
+    if not is_local and not allow_remote:
         raise HTTPException(403, 'Admin is available from the local computer only.')
+
     password = os.getenv('ADMIN_PASSWORD')
-    if not password:
-        raise HTTPException(404, 'Admin password is not configured.')
+
+    if not password or (allow_remote and len(password) < 16):
+        raise HTTPException(404, 'Admin password is not configured securely.')
     if not credentials or credentials.username != 'admin' or not secrets.compare_digest(credentials.password.encode(), password.encode()):
         raise HTTPException(401, 'Unauthorized', headers={'WWW-Authenticate':'Basic realm="Survey Admin"'})
 
