@@ -1,0 +1,34 @@
+{
+  "title": "Khảo sát trải nghiệm quảng cáo",
+  "introduction": "Khảo sát này tìm hiểu cảm nhận của người xem đối với quảng cáo video.",
+  "ai_label": "Quảng cáo được tạo bằng AI",
+  "debriefing": "Thiết kế thử nghiệm phân người tham gia ngẫu nhiên vào hai điều kiện: cùng một video có hoặc không có nhãn công khai AI.",
+  "video_file": "static/advertisement.mp4",
+  "official_ready": false,
+  "questions": [
+    {
+      "id": "AS1",
+      "text": "Tôi hoài nghi về những thông tin được đưa ra trong quảng cáo này."
+    },
+    {
+      "id": "AS2",
+      "text": "Tôi nghi ngờ mức độ đáng tin cậy của các thông điệp trong quảng cáo này."
+    },
+    {
+      "id": "AS3",
+      "text": "Tôi cho rằng các tuyên bố trong quảng cáo này cần được kiểm chứng."
+    },
+    {
+      "id": "BA1",
+      "text": "Tôi có ấn tượng tích cực về thương hiệu trong quảng cáo."
+    },
+    {
+      "id": "BA2",
+      "text": "Tôi có thiện cảm với thương hiệu trong quảng cáo."
+    },
+    {
+      "id": "BA3",
+      "text": "Nhìn chung, tôi có thái độ thuận lợi đối với thương hiệu này."
+    }
+  ]
+}
