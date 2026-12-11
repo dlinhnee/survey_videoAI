@@ -66,6 +66,12 @@ def db():
         user=os.getenv('DB_USER', 'root'),
         password=os.getenv('DB_PASSWORD', ''),
         database=os.getenv('DB_NAME', 'ai_survey_db'),
+        **({
+            'ssl_ca': os.getenv('DB_SSL_CA'),
+            'ssl_verify_cert': True,
+            'ssl_verify_identity': True,
+        } if os.getenv('DB_SSL_CA') else {}),
+
         charset='utf8mb4',
         autocommit=False,
         connection_timeout=10,
