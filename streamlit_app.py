@@ -37,16 +37,11 @@ token=identity_value['token']
 try:p,saved=sm.get_session(phase,token)
 except Exception as exc:
     import traceback
-    print(
-        "[V3 DB ERROR]",
-        "type=", type(exc).__name__,
-        "errno=", getattr(exc, "errno", None),
-        "sqlstate=", getattr(exc, "sqlstate", None),
-        flush=True
-    )
+    print("[V3 DB ERROR]", type(exc).__name__,
+          "errno=", getattr(exc, "errno", None),
+          "sqlstate=", getattr(exc, "sqlstate", None), flush=True)
     for frame in traceback.extract_tb(exc.__traceback__):
-        print(Path(frame.filename).name,
-              frame.lineno, frame.name, flush=True)
+        print(Path(frame.filename).name, frame.lineno, frame.name, flush=True)
     st.error('Không kết nối được dữ liệu khảo sát. Vui lòng tải lại trang.')
     st.stop()
 cfg=saved or current_cfg
