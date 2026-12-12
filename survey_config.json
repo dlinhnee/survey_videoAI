@@ -1,9 +1,9 @@
 {
   "title": "Khảo sát trải nghiệm quảng cáo",
   "introduction": "Khảo sát này tìm hiểu cảm nhận của người xem đối với quảng cáo video.",
-  "ai_label": "Quảng cáo được tạo bằng AI",
+  "ai_label": "Video quảng cáo được thực hiện bởi AI",
   "debriefing": "Thiết kế thử nghiệm phân người tham gia ngẫu nhiên vào hai điều kiện: cùng một video có hoặc không có nhãn công khai AI.",
-  "video_file": "static/advertisement.mp4",
+  "video_file": "video_component/assets/2d6887291033d02b6d1ad287bcabbc6db50d8ab4218cdbd494dcc66b92bae503.mp4",
   "official_ready": false,
   "questions": [
     {
@@ -30,5 +30,9 @@
       "id": "BA3",
       "text": "Nhìn chung, tôi có thái độ thuận lợi đối với thương hiệu này."
     }
-  ]
+  ],
+  "video_duration": 10.0,
+  "consent_text": "Bạn sẽ cung cấp thông tin cá nhân tự nguyện, xem một video và trả lời câu hỏi. Dữ liệu chỉ dùng cho nghiên cứu, được giới hạn quyền truy cập; bạn có thể rút lui và xóa dữ liệu phiên bằng nút bên dưới. Tên hoặc biệt danh là tùy chọn. Bản thử nghiệm chưa phải khảo sát chính thức.",
+  "research_contact": "",
+  "privacy_notice": "Bản thử nghiệm: không nhập tên thật hoặc dữ liệu nhạy cảm. Chỉ nhóm nghiên cứu được truy cập dữ liệu."
 }

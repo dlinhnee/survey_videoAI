@@ -1,0 +1,156 @@
+[
+  {
+    "id": "gender",
+    "text": "Giới tính của bạn là gì?",
+    "options": [
+      {
+        "value": "female",
+        "label": "Nữ"
+      },
+      {
+        "value": "male",
+        "label": "Nam"
+      },
+      {
+        "value": "other",
+        "label": "Khác"
+      },
+      {
+        "value": "prefer_not",
+        "label": "Không muốn trả lời"
+      }
+    ]
+  },
+  {
+    "id": "education",
+    "text": "Trình độ học vấn cao nhất đã hoàn thành của bạn?",
+    "options": [
+      {
+        "value": "high_school_or_below",
+        "label": "THPT hoặc thấp hơn"
+      },
+      {
+        "value": "vocational_college",
+        "label": "Trung cấp / Cao đẳng"
+      },
+      {
+        "value": "bachelor",
+        "label": "Đại học"
+      },
+      {
+        "value": "postgraduate",
+        "label": "Sau đại học"
+      },
+      {
+        "value": "other",
+        "label": "Khác"
+      },
+      {
+        "value": "prefer_not",
+        "label": "Không muốn trả lời"
+      }
+    ]
+  },
+  {
+    "id": "occupation",
+    "text": "Tình trạng nghề nghiệp hiện tại của bạn?",
+    "options": [
+      {
+        "value": "student",
+        "label": "Học sinh / Sinh viên"
+      },
+      {
+        "value": "employee",
+        "label": "Người làm công"
+      },
+      {
+        "value": "self_employed",
+        "label": "Tự kinh doanh / Làm việc tự do"
+      },
+      {
+        "value": "not_working",
+        "label": "Hiện không đi làm"
+      },
+      {
+        "value": "retired",
+        "label": "Đã nghỉ hưu"
+      },
+      {
+        "value": "other",
+        "label": "Khác"
+      },
+      {
+        "value": "prefer_not",
+        "label": "Không muốn trả lời"
+      }
+    ]
+  },
+  {
+    "id": "ad_frequency",
+    "text": "Bạn thường xuyên xem hoặc bắt gặp quảng cáo trực tuyến như thế nào?",
+    "options": [
+      {
+        "value": "never",
+        "label": "Không bao giờ"
+      },
+      {
+        "value": "rarely",
+        "label": "Hiếm khi"
+      },
+      {
+        "value": "sometimes",
+        "label": "Thỉnh thoảng"
+      },
+      {
+        "value": "often",
+        "label": "Thường xuyên"
+      },
+      {
+        "value": "very_often",
+        "label": "Rất thường xuyên"
+      },
+      {
+        "value": "prefer_not",
+        "label": "Không muốn trả lời"
+      }
+    ]
+  },
+  {
+    "id": "ai_familiarity",
+    "text": "Bạn quen thuộc với nội dung do AI tạo ra ở mức độ nào?",
+    "options": [
+      {
+        "value": "1",
+        "label": "1 – Hoàn toàn không quen thuộc"
+      },
+      {
+        "value": "2",
+        "label": "2"
+      },
+      {
+        "value": "3",
+        "label": "3"
+      },
+      {
+        "value": "4",
+        "label": "4"
+      },
+      {
+        "value": "5",
+        "label": "5"
+      },
+      {
+        "value": "6",
+        "label": "6"
+      },
+      {
+        "value": "7",
+        "label": "7 – Rất quen thuộc"
+      },
+      {
+        "value": "prefer_not",
+        "label": "Không muốn trả lời"
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><body style="margin:0"><script>
+const send=(type,props={})=>parent.postMessage({isStreamlitMessage:true,type,...props},'*');
+let scopeSent=null;
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.data.type!=='streamlit:render')return;
+ const scope=e.data.args.scope;if(scopeSent===scope)return;scopeSent=scope;
+ try{
+  const key='research-v3-session-'+scope;let token=localStorage.getItem(key);
+  if(!/^[0-9a-f]{64}$/.test(token||'')){
+   const bytes=crypto.getRandomValues(new Uint8Array(32));token=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem(key,token);
+  }
+  send('streamlit:setComponentValue',{value:{token},dataType:'json'});
+ }catch(err){send('streamlit:setComponentValue',{value:{error:'storage_unavailable'},dataType:'json'});}
+ send('streamlit:setFrameHeight',{height:0});
+});
+send('streamlit:componentReady',{apiVersion:1});send('streamlit:setFrameHeight',{height:0});
+</script></body></html>

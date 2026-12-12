@@ -8,7 +8,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
 
-DEMO_FIELDS = ['age_group','gender','education','occupation','ad_frequency','ai_familiarity']
+DEMO_FIELDS = ['birth_year','age_group','gender','education','occupation','ad_frequency','ai_familiarity']
 META = {
     'respondent_id':'Anonymous session identifier (text)', 'group':'A = AI disclosure; B = no disclosure',
     'ai_disclosure':'1 = A; 0 = B', 'completed':'1 = submitted; 0 = not submitted',
@@ -18,20 +18,20 @@ META = {
     'study_phase':'demo / pilot / official', 'elapsed_seconds':'Seconds from consent to submission, including breaks',
     'quality_flags':'Semicolon-separated review flags; not exclusion decisions',
     'config_revision':'Instrument revision; legacy-v15 is not verified historical stimulus',
-    'age_group':'Age category code', 'gender':'Gender category code', 'education':'Education category code',
+    'birth_year':'Self-reported birth year (optional)', 'respondent_name':'Optional name or nickname (restricted export)', 'quota_status':'primary / additional; blank if incomplete', 'allocation_method':'block / quota_forced', 'session_status':'consented / reserved / expired / completed', 'age_group':'Estimated age category from birth year', 'gender':'Gender category code', 'education':'Education category code',
     'occupation':'Occupation category code', 'ad_frequency':'Online ad viewing frequency code',
     'ai_familiarity':'Self-reported AI familiarity, 1–7 or prefer_not',
 }
 
 def typed(k,v):
     if v is None or v=='': return None
-    if k in ('ai_disclosure','completed','ai_familiarity') or re.fullmatch(r'(AS|BA)[1-9][0-9]?',k):
+    if k in ('ai_disclosure','completed','ai_familiarity','birth_year') or re.fullmatch(r'(AS|BA)[1-9][0-9]?',k):
         try: return int(v)
         except ValueError: return v
     if k in ('watch_seconds','coverage','elapsed_seconds'):
         try: return float(v)
         except ValueError: return v
-    if k in ('consent_at','video_at','submitted_at'):
+    if k in ('consent_at','video_at','submitted_at','assigned_at','last_activity_at','reservation_expires_at'):
         try:
             d=datetime.fromisoformat(v)
             if d.tzinfo is None: return d
@@ -73,7 +73,7 @@ def workbook_bytes(csv_data, configs, quality_labels, phase):
     wb=Workbook();wb.remove(wb.active)
     add_table(wb,'Responses',headers,[[r[k] for k in headers] for r in rows])
     meta=['respondent_id','study_phase','config_revision','group','completed']
-    add_table(wb,'Demographics',meta+DEMO_FIELDS,[[r[k] for k in meta+DEMO_FIELDS] for r in rows])
+    add_table(wb,'Demographics',meta+DEMO_FIELDS+(['respondent_name'] if 'respondent_name' in headers else []),[[r[k] for k in meta+DEMO_FIELDS+(['respondent_name'] if 'respondent_name' in headers else [])] for r in rows])
     flag_fields=meta+['elapsed_seconds','watch_seconds','coverage','manipulation','quality_flags']
     add_table(wb,'Quality Flags',flag_fields,[[r[k] for k in flag_fields] for r in rows if r['quality_flags']])
     used={r['config_revision'] for r in rows}
@@ -90,13 +90,13 @@ def workbook_bytes(csv_data, configs, quality_labels, phase):
     code_rows.append(['note','','review','Flags are non-destructive review signals. Do not pool different revisions without a justified harmonization plan.',''])
     add_table(wb,'Codebook',['type','config_revision','field','description','in_export'],code_rows)
     def summary(label,p,rev,g,subset):
-        n=len(subset);done=sum(r['completed']==1 for r in subset)
-        return [label,p,rev,g,n,done,n-done,done/n if n else None,sum(bool(r['quality_flags']) and r['completed']==1 for r in subset)]
+        n=sum(r['group'] in ('A','B') for r in subset);done=sum(r['completed']==1 for r in subset)
+        return [label,p,rev,g,n,done,n-done,done/n if n else None,sum(bool(r['quality_flags']) and r['completed']==1 for r in subset),sum(r.get('quota_status')=='primary' for r in subset),sum(r.get('quota_status')=='additional' for r in subset),sum(not r['group'] for r in subset)]
     sums=[summary('Total',phase,'all','all',rows)]
     for p,rev in sorted({(r['study_phase'],r['config_revision']) for r in rows}):
-        for g in ('A','B'):
+        for g in ('A','B',None):
             sums.append(summary('By revision',p,rev,g,[r for r in rows if (r['study_phase'],r['config_revision'],r['group'])==(p,rev,g)]))
-    ws=add_table(wb,'Summary',['scope','study_phase','config_revision','group','assigned','completed','incomplete','completion_rate','completed_flagged'],sums)
+    ws=add_table(wb,'Summary',['scope','study_phase','config_revision','group','assigned','completed','incomplete','completion_rate','completed_flagged','primary_completed','additional_completed','consented_unassigned'],sums)
     for c in ws['H'][1:]:c.number_format='0.0%'
     # Put the full response sheet first and leave all source rows untouched.
     out=io.BytesIO();wb.save(out);return out.getvalue()
