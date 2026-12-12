@@ -52,10 +52,43 @@ if not p:
     st.progress(20,text='1/5 · Đồng ý tham gia')
     st.write(cfg['introduction']);st.write(cfg['consent_text']);st.caption(cfg['privacy_notice'])
     if cfg.get('research_contact'):st.write('Liên hệ nghiên cứu: '+cfg['research_contact'])
-    choice=st.radio('Bạn có đồng ý tham gia khảo sát không?', ['Tôi đồng ý','Tôi không đồng ý'],index=None)
-    if choice=='Tôi không đồng ý':st.write('Cảm ơn bạn đã quan tâm. Bạn có thể đóng trang này.')
-    if st.button('Tiếp tục',type='primary',disabled=choice!='Tôi đồng ý',use_container_width=True):
-        if act(sm.consent,phase,token,revision,current_cfg):st.rerun()
+    choice_key = 'consent_choice_'+phase
+    error_key = 'consent_error_'+phase
+
+    def submit_consent():
+        choice = st.session_state.get(choice_key)
+        if choice != 'Tôi đồng ý':
+            st.session_state[error_key] = (
+                'Cảm ơn bạn đã quan tâm. Bạn có thể đóng trang này.'
+                if choice == 'Tôi không đồng ý'
+                else 'Vui lòng chọn câu trả lời.'
+            )
+            return
+
+        try:
+            sm.consent(phase, token, revision, current_cfg)
+            st.session_state.pop(error_key, None)
+        except sm.SurveyError as exc:
+            st.session_state[error_key] = str(exc)
+        except Exception:
+            st.session_state[error_key] = 'Không thể lưu dữ liệu. Vui lòng thử lại.'
+
+    with st.form('consent_'+phase, border=False):
+        st.radio(
+            'Bạn có đồng ý tham gia khảo sát không?',
+            ['Tôi đồng ý','Tôi không đồng ý'],
+            index=None,
+            key=choice_key
+        )
+        st.form_submit_button(
+            'Tiếp tục',
+            type='primary',
+            use_container_width=True,
+            on_click=submit_consent
+        )
+
+    if st.session_state.get(error_key):
+        st.warning(st.session_state.pop(error_key))
 else:
     # Offer withdrawal on every recorded stage, including after submission.
     if not p['condition']:
