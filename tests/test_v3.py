@@ -40,7 +40,7 @@ class TestV3(unittest.TestCase):
         self.profile={'respondent_name':'=1+1','birth_year':2005,'gender':'female','education':'bachelor','occupation':'student','ad_frequency':'often'}
     def tearDown(self):self.patch1.stop();self.patch2.stop();self.temp.cleanup()
     @contextmanager
-    def db(self,write=False):
+    def db(self,write=False,single_read=False):
         conn=sqlite3.connect(self.path,timeout=30,detect_types=sqlite3.PARSE_DECLTYPES);conn.row_factory=sqlite3.Row
         try:
             conn.execute('BEGIN IMMEDIATE' if write else 'BEGIN');yield Adapter(conn);conn.commit()

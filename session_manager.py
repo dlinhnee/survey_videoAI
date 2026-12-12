@@ -21,12 +21,14 @@ def lock_phase(c,phase):
 def find(c,phase,token):
     return c.one('SELECT * FROM participants WHERE token_hash=%s AND study_phase=%s',(token_hash(token),phase))
 def get_session(phase,token):
-    with db() as c:
-        p=find(c,phase,token)
+    # One statement is an atomic read of the participant and frozen config.
+    # No cached participant state and no explicit multi-statement transaction.
+    with db(single_read=True) as c:
+        p=c.one('SELECT p.*, s.config_json AS session_config_json FROM participants p LEFT JOIN survey_configurations s ON s.revision=p.config_revision WHERE p.token_hash=%s AND p.study_phase=%s',(token_hash(token),phase))
         if p:
-            r=c.one('SELECT config_json FROM survey_configurations WHERE revision=%s',(p['config_revision'],))
-            if not r:raise SurveyError('Thiếu cấu hình phiên.')
-            return p,json.loads(r['config_json'])
+            raw=p.pop('session_config_json')
+            if raw is None:raise SurveyError('Thiếu cấu hình phiên.')
+            return p,json.loads(raw)
         return None,None
 
 def consent(phase,token,revision,cfg):
