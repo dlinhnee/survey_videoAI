@@ -1,0 +1,30 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}body{margin:0;color:#243445;font:16px/1.5 system-ui,-apple-system,sans-serif}form{margin:0;padding:2px}fieldset{border:0;padding:0;margin:0 0 21px;min-width:0}legend,.field-label{font-weight:600;display:block;margin-bottom:8px}input[type=text],input[type=number],select{font:inherit;width:100%;padding:10px 12px;border:1px solid #cbd5df;border-radius:8px;color:#243445;background:#f1f5f9;min-height:44px}input[type=radio]{accent-color:#17685f;width:18px;height:18px;margin:0;flex-shrink:0}.choice{display:flex;align-items:center;gap:9px;min-height:38px}.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.scale label{display:grid;place-items:center;gap:5px;min-height:48px;border:1px solid #d8e1e8;border-radius:7px;cursor:pointer}.scale label:has(input:checked){border-color:#17685f;background:#e4f3ef}.submit{width:100%;padding:12px;border:0;border-radius:8px;background:#17685f;color:white;font:600 16px system-ui;min-height:48px;cursor:pointer}.submit:disabled{background:#dce7e5;color:#526761;cursor:wait}#message{margin:9px 0 0;min-height:24px;color:#435764;font-size:14px}#message.error{color:#a22d24}fieldset:disabled{opacity:.85}input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #17685f;outline-offset:2px}
+</style><body><form id="form"></form><p id="message" role="status" aria-live="polite"></p><script>
+'use strict';
+const send=(type,props={})=>parent.postMessage({isStreamlitMessage:true,type,...props},'*');
+const form=document.querySelector('#form'),message=document.querySelector('#message');
+let stage='',revision='',button=null,pending=null,timer=null,renderArgs=null;
+function resize(){send('streamlit:setFrameHeight',{height:document.body.scrollHeight+6});}
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;}
+function field(text){const f=el('fieldset');f.append(el('legend',text));form.append(f);return f;}
+function radio(name,text,options,scale=false){const f=field(text);const wrap=el('div',undefined,scale?'scale':'');for(const o of options){const label=el('label',undefined,scale?'':'choice'),input=el('input');input.type='radio';input.name=name;input.value=String(o.value);input.required=true;label.append(input,el('span',String(o.label)));wrap.append(label);}f.append(wrap);}
+function select(q){const f=field(q.text),s=el('select');s.name=q.id;s.required=true;s.setAttribute('aria-label',q.text);const initial=new Option('Chọn câu trả lời','',true,true);initial.disabled=true;s.append(initial);for(const o of q.options)s.append(new Option(o.label,o.value));f.append(s);}
+function input(name,text,type,args={}){const f=field(text),i=el('input');i.name=name;i.type=type;i.setAttribute('aria-label',text);Object.assign(i,args);f.append(i);}
+function textMessage(text,isError=false){message.textContent=text;message.className=isError?'error':'';resize();}
+function build(a){stage=a.stage;revision=a.revision;pending=null;clearTimeout(timer);form.replaceChildren();textMessage('');
+ if(stage==='consent')radio('choice','Bạn có đồng ý tham gia khảo sát không?',[{value:'yes',label:'Tôi đồng ý'},{value:'no',label:'Tôi không đồng ý'}]);
+ else if(stage==='profile'){input('respondent_name','Tên hoặc biệt danh (không bắt buộc)','text',{maxLength:100});input('birth_year','Năm sinh (không bắt buộc)','number',{min:1900,max:a.year,step:1,placeholder:'Ví dụ: 2005'});for(const q of a.demographics)select(q);}
+ else if(stage==='outcomes'){for(const q of a.questions)radio(q.id,q.text,Array.from({length:7},(_,i)=>({value:i+1,label:i+1})),true);radio('manipulation','Bạn có nhìn thấy thông báo rằng quảng cáo được thực hiện bởi AI không?',[{value:'yes',label:'Có'},{value:'no',label:'Không'},{value:'unsure',label:'Không chắc'}]);select(a.familiarity);}
+ button=el('button',a.button,'submit');button.type='submit';form.append(button);resize();}
+form.addEventListener('submit',e=>{e.preventDefault();if(pending||!button)return;const data=Object.fromEntries(new FormData(form));if(stage==='consent'&&data.choice!=='yes'){textMessage('Cảm ơn bạn đã quan tâm. Bạn có thể đóng trang này.');return;}
+ const nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');pending=nonce;button.disabled=true;button.textContent=stage==='outcomes'?'Đang gửi khảo sát…':'Đang chuyển bước…';for(const f of form.querySelectorAll('fieldset'))f.disabled=true;
+ textMessage(stage==='outcomes'?'Vui lòng không đóng trang cho đến khi thấy thông báo đã lưu thành công.':'Đang xử lý, bạn không cần bấm lại.');
+ timer=setTimeout(()=>textMessage('Vẫn đang xử lý. Vui lòng không đóng trang; nếu kết nối bị gián đoạn, hãy tải lại để kiểm tra trạng thái.'),12000);
+ // Local feedback is painted immediately; only backend acknowledgement can mark success.
+ send('streamlit:setComponentValue',{value:{nonce,stage,data},dataType:'json'});
+});
+window.addEventListener('message',e=>{if(e.source!==parent||e.data.type!=='streamlit:render')return;const a=e.data.args;renderArgs=a;if(!['consent','profile','outcomes'].includes(a.stage))return;if(stage!==a.stage||revision!==a.revision)build(a);
+ const ack=a.ack;if(ack&&ack.error&&(!pending||ack.nonce===pending)){clearTimeout(timer);pending=null;button.disabled=false;button.textContent=a.button;for(const f of form.querySelectorAll('fieldset'))f.disabled=false;textMessage(ack.error,true);}resize();});
+new ResizeObserver(resize).observe(document.body);send('streamlit:componentReady',{apiVersion:1});resize();
+</script></body></html>
