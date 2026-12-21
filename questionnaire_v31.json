@@ -1,0 +1,600 @@
+{
+  "version": "3.1",
+  "title": "KHẢO SÁT VỀ CÁCH NGƯỜI XEM ĐÁNH GIÁ QUẢNG CÁO VIDEO TRỰC TUYẾN",
+  "introduction": [
+    "Xin chào bạn,",
+    "Chúng tôi là nhóm sinh viên nghiên cứu khoa học đến từ Đại học Kinh tế Quốc dân. Chúng tôi đang thực hiện một nghiên cứu học thuật về cách người tiêu dùng Việt Nam xem và đánh giá quảng cáo video trên mạng xã hội.",
+    "Trong khảo sát, bạn sẽ trả lời một số câu hỏi ngắn và xem một video quảng cáo dài khoảng 10 giây. Khảo sát mất khoảng 4 phút. Vui lòng làm ở nơi có thể bật âm thanh và có kết nối Internet ổn định.",
+    "Việc tham gia là hoàn toàn tự nguyện. Bạn có thể dừng lại bất cứ lúc nào mà không cần giải thích.",
+    "Khảo sát không hỏi họ tên, số điện thoại hay bất kỳ thông tin nào giúp nhận ra bạn.",
+    "Câu trả lời chỉ được dùng cho mục đích nghiên cứu, được tổng hợp và phân tích dưới dạng số liệu chung, không công bố câu trả lời của từng cá nhân.",
+    "Không có câu trả lời đúng hay sai. Chúng tôi chỉ mong nhận được cảm nhận thật của bạn."
+  ],
+  "consent_question": {
+    "id": "A1",
+    "type": "choice",
+    "text": "Bạn có đồng ý tham gia khảo sát này không?",
+    "options": [
+      {
+        "value": "yes",
+        "label": "Tôi đã đọc thông tin trên và đồng ý tham gia"
+      },
+      {
+        "value": "no",
+        "label": "Tôi không đồng ý tham gia"
+      }
+    ]
+  },
+  "screenout": "Cảm ơn bạn đã quan tâm. Khảo sát này dành cho một nhóm người tham gia có đặc điểm cụ thể, nên rất tiếc bạn không thuộc đối tượng của khảo sát lần này. Chúc bạn một ngày tốt lành!",
+  "video_instruction": "Tiếp theo, bạn sẽ xem một video quảng cáo ngắn (khoảng 10 giây). Hãy xem video như khi bạn bắt gặp một quảng cáo trên mạng xã hội. Vui lòng bật âm thanh và xem hết video. Nút “Tiếp tục” sẽ xuất hiện khi video kết thúc. Bạn không thể quay lại trang này sau khi bấm “Tiếp tục”.",
+  "ai_label": "Video quảng cáo được thực hiện bởi AI",
+  "video_duration": 10.0,
+  "video_files": {
+    "A": "video_component/assets/f35c9487adbd19cda74b5064ab9ba4206900518e28603816ec455743b0993097.mp4",
+    "B": "video_component/assets/ca604a7a060482c63c5988a1b5030401b8bb5782bb5ab2779bbf32c4ef40eb45.mp4"
+  },
+  "official_ready": false,
+  "research_contact": "",
+  "gift_url": "",
+  "debriefing": [
+    "Cảm ơn bạn đã hoàn thành khảo sát! Câu trả lời của bạn đã được ghi nhận.",
+    "Thông tin thêm về nghiên cứu: Video được sản xuất có sử dụng công cụ trí tuệ nhân tạo (AI). Một số người tham gia được xem video có kèm dòng chữ “Video quảng cáo được thực hiện bởi AI”, số khác xem video không có dòng chữ này. Nghiên cứu muốn tìm hiểu dòng chữ đó có ảnh hưởng thế nào đến cách người xem đánh giá quảng cáo và thương hiệu. Chúng tôi chưa nói điều này từ đầu để không ảnh hưởng đến cảm nhận tự nhiên của bạn.",
+    "Vui lòng không chia sẻ nội dung này với người khác có thể tham gia khảo sát, để kết quả không bị ảnh hưởng."
+  ],
+  "sections": {
+    "b_age": {
+      "title": "Câu hỏi sàng lọc"
+    },
+    "b_rest": {
+      "title": "Câu hỏi sàng lọc"
+    },
+    "c": {
+      "title": "Quan điểm của bạn về quảng cáo nói chung",
+      "instructions": "Dưới đây là một số nhận định về quảng cáo nói chung (trên truyền hình, Internet, mạng xã hội, báo chí...). Hãy cho biết mức độ đồng ý của bạn với từng nhận định.",
+      "scale_note": "1 = Hoàn toàn không đồng ý · 2 = Không đồng ý · 3 = Trung lập · 4 = Đồng ý · 5 = Hoàn toàn đồng ý"
+    },
+    "d1": {
+      "title": "Trải nghiệm xem video"
+    },
+    "ba": {
+      "title": "Đánh giá của bạn sau khi xem video",
+      "instructions": "Sau khi xem video, bạn cảm nhận thế nào về sản phẩm? Với mỗi cặp từ dưới đây, hãy chọn ô gần với cảm nhận của bạn hơn. Ô ở giữa (4) nghĩa là bạn không nghiêng về bên nào.",
+      "scale_note": "Bạn đánh giá sản phẩm là:"
+    },
+    "ads": {
+      "title": "Đánh giá về video quảng cáo",
+      "instructions": "Hãy cho biết mức độ đồng ý của bạn với các nhận định sau về video quảng cáo bạn vừa xem.",
+      "scale_note": "1 = Hoàn toàn không đồng ý · 2 = Không đồng ý · 3 = Hơi không đồng ý · 4 = Trung lập · 5 = Hơi đồng ý · 6 = Đồng ý · 7 = Hoàn toàn đồng ý"
+    },
+    "f": {
+      "title": "Một vài câu hỏi về nội dung video"
+    },
+    "g": {
+      "title": "Thông tin về bạn",
+      "instructions": "Các câu hỏi sau giúp chúng tôi mô tả nhóm người tham gia. Thông tin hoàn toàn ẩn danh."
+    },
+    "h": {
+      "title": "Quan điểm của bạn về trí tuệ nhân tạo",
+      "instructions": "Dưới đây là một số nhận định về trí tuệ nhân tạo (AI) nói chung. Hãy cho biết mức độ đồng ý của bạn với từng nhận định, từ 1 (Hoàn toàn không đồng ý) đến 10 (Hoàn toàn đồng ý). Không có câu trả lời đúng hay sai.",
+      "scale_note": "1 = Hoàn toàn không đồng ý · 10 = Hoàn toàn đồng ý"
+    }
+  },
+  "groups": {
+    "b_age": [
+      {
+        "id": "AGE",
+        "type": "choice",
+        "text": "Bạn thuộc nhóm tuổi nào?",
+        "options": [
+          {
+            "value": "under18",
+            "label": "Dưới 18 tuổi"
+          },
+          {
+            "value": "18_24",
+            "label": "18 đến 24 tuổi"
+          },
+          {
+            "value": "25_34",
+            "label": "25 đến 34 tuổi"
+          },
+          {
+            "value": "35_44",
+            "label": "35 đến 44 tuổi"
+          },
+          {
+            "value": "45_54",
+            "label": "45 đến 54 tuổi"
+          },
+          {
+            "value": "55_plus",
+            "label": "Từ 55 tuổi trở lên"
+          }
+        ]
+      }
+    ],
+    "b_rest": [
+      {
+        "id": "SMFREQ",
+        "type": "choice",
+        "text": "Bạn sử dụng mạng xã hội (ví dụ Facebook, TikTok, YouTube, Instagram, Zalo) với tần suất như thế nào?",
+        "options": [
+          {
+            "value": "over10",
+            "label": "Trên 10 tiếng mỗi ngày"
+          },
+          {
+            "value": "8_10",
+            "label": "8 - 10 tiếng mỗi ngày"
+          },
+          {
+            "value": "4_8",
+            "label": "4 - 8 tiếng mỗi ngày"
+          },
+          {
+            "value": "under4",
+            "label": "Dưới 4 tiếng mỗi ngày"
+          }
+        ]
+      },
+      {
+        "id": "S4",
+        "type": "choice",
+        "text": "Trong một tháng gần đây, bạn có xem quảng cáo dạng video trên Internet hoặc mạng xã hội không (ví dụ quảng cáo xuất hiện trước, trong một video hoặc trên bảng tin)?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Có"
+          },
+          {
+            "value": "no",
+            "label": "Không"
+          }
+        ]
+      }
+    ],
+    "c": [
+      {
+        "id": "GS1",
+        "type": "scale",
+        "text": "Chúng ta có thể tin rằng phần lớn quảng cáo nói sự thật.",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "GS2",
+        "type": "scale",
+        "text": "Mục đích của quảng cáo là cung cấp thông tin cho người tiêu dùng.",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "GS3",
+        "type": "scale",
+        "text": "Tôi tin rằng quảng cáo mang lại nhiều thông tin.",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "GS4",
+        "type": "scale",
+        "text": "Nhìn chung, quảng cáo là trung thực.",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "GS5",
+        "type": "scale",
+        "text": "Quảng cáo là nguồn thông tin đáng tin cậy về chất lượng và công dụng của sản phẩm.",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "ATT2",
+        "type": "scale",
+        "text": "Để xác nhận bạn đang đọc kỹ, vui lòng chọn “Không đồng ý” cho nhận định này.",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "GS6",
+        "type": "scale",
+        "text": "Quảng cáo là sự thật được truyền tải một cách khéo léo.",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "GS7",
+        "type": "scale",
+        "text": "Nhìn chung, quảng cáo phản ánh đúng sự thật về sản phẩm được quảng cáo.",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "GS8",
+        "type": "scale",
+        "text": "Sau khi xem phần lớn các quảng cáo, tôi cảm thấy mình đã được cung cấp thông tin chính xác.",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "GS9",
+        "type": "scale",
+        "text": "Phần lớn quảng cáo cung cấp cho người tiêu dùng những thông tin cần thiết.",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "C1",
+        "type": "choice",
+        "text": "Bạn thường xem video trên nền tảng nào nhiều nhất?",
+        "options": [
+          {
+            "value": "Facebook",
+            "label": "Facebook"
+          },
+          {
+            "value": "TikTok",
+            "label": "TikTok"
+          },
+          {
+            "value": "YouTube",
+            "label": "YouTube"
+          },
+          {
+            "value": "Instagram",
+            "label": "Instagram"
+          },
+          {
+            "value": "Zalo",
+            "label": "Zalo"
+          },
+          {
+            "value": "other",
+            "label": "Khác (vui lòng ghi rõ)"
+          }
+        ],
+        "other_id": "C1_OTHER"
+      }
+    ],
+    "d1": [
+      {
+        "id": "D1",
+        "type": "choice",
+        "text": "Bạn có xem được trọn vẹn video không?",
+        "options": [
+          {
+            "value": "complete",
+            "label": "Có, tôi xem hết video, không bị gián đoạn"
+          },
+          {
+            "value": "interrupted",
+            "label": "Có, nhưng video bị giật hoặc gián đoạn"
+          }
+        ]
+      }
+    ],
+    "ba": [
+      {
+        "id": "BA1",
+        "type": "scale",
+        "text": "Không hấp dẫn – Hấp dẫn",
+        "min": 1,
+        "max": 7,
+        "left": "Không hấp dẫn",
+        "right": "Hấp dẫn"
+      },
+      {
+        "id": "BA2",
+        "type": "scale",
+        "text": "Tệ – Tốt",
+        "min": 1,
+        "max": 7,
+        "left": "Tệ",
+        "right": "Tốt"
+      },
+      {
+        "id": "BA3",
+        "type": "scale",
+        "text": "Khó chịu – Dễ chịu",
+        "min": 1,
+        "max": 7,
+        "left": "Khó chịu",
+        "right": "Dễ chịu"
+      },
+      {
+        "id": "BA4",
+        "type": "scale",
+        "text": "Tiêu cực – Tích cực",
+        "min": 1,
+        "max": 7,
+        "left": "Tiêu cực",
+        "right": "Tích cực"
+      },
+      {
+        "id": "BA5",
+        "type": "scale",
+        "text": "Không đáng mến – Đáng mến",
+        "min": 1,
+        "max": 7,
+        "left": "Không đáng mến",
+        "right": "Đáng mến"
+      }
+    ],
+    "ads": [
+      {
+        "id": "ADS1",
+        "type": "scale",
+        "text": "Tôi cảm thấy quảng cáo này mang tính lừa dối.",
+        "min": 1,
+        "max": 7
+      },
+      {
+        "id": "ADS2",
+        "type": "scale",
+        "text": "Quảng cáo này khiến tôi nghi ngờ chất lượng của sản phẩm.",
+        "min": 1,
+        "max": 7
+      },
+      {
+        "id": "ADS3",
+        "type": "scale",
+        "text": "Tôi cảm thấy quảng cáo này chứa thông tin gây hiểu lầm.",
+        "min": 1,
+        "max": 7
+      },
+      {
+        "id": "ADS4",
+        "type": "scale",
+        "text": "Tôi nghi ngờ động cơ tiếp thị đằng sau quảng cáo này.",
+        "min": 1,
+        "max": 7
+      },
+      {
+        "id": "ADS5",
+        "type": "scale",
+        "text": "Tôi cảm thấy quảng cáo này không đáng tin cậy.",
+        "min": 1,
+        "max": 7
+      }
+    ],
+    "f": [
+      {
+        "id": "MC1",
+        "type": "choice",
+        "text": "Ngoài nội dung giới thiệu sản phẩm, trong video có xuất hiện thêm dòng chú thích nào trên màn hình không?",
+        "options": [
+          {
+            "value": "none",
+            "label": "Không có dòng chú thích nào khác"
+          },
+          {
+            "value": "sponsored",
+            "label": "Có, một dòng chú thích cho biết đây là nội dung được tài trợ"
+          },
+          {
+            "value": "ai",
+            "label": "Có, một dòng chú thích cho biết quảng cáo có sử dụng AI"
+          },
+          {
+            "value": "promotion",
+            "label": "Có, một dòng chú thích về chương trình khuyến mãi"
+          },
+          {
+            "value": "dont_remember",
+            "label": "Tôi không nhớ"
+          }
+        ],
+        "shuffle_first": 4
+      },
+      {
+        "id": "MC2",
+        "type": "choice",
+        "text": "Theo bạn, video quảng cáo này được sản xuất như thế nào?",
+        "options": [
+          {
+            "value": "human",
+            "label": "Do con người quay và dựng, không sử dụng AI (trí tuệ nhân tạo)"
+          },
+          {
+            "value": "some_ai",
+            "label": "Có sử dụng AI ở một số phần"
+          },
+          {
+            "value": "mostly_ai",
+            "label": "Phần lớn hoặc toàn bộ được tạo ra bằng AI"
+          },
+          {
+            "value": "unsure",
+            "label": "Tôi không chắc"
+          }
+        ]
+      }
+    ],
+    "g": [
+      {
+        "id": "G1",
+        "type": "choice",
+        "text": "Giới tính của bạn là:",
+        "options": [
+          {
+            "value": "male",
+            "label": "Nam"
+          },
+          {
+            "value": "female",
+            "label": "Nữ"
+          },
+          {
+            "value": "other",
+            "label": "Khác"
+          },
+          {
+            "value": "prefer_not",
+            "label": "Không muốn trả lời"
+          }
+        ]
+      },
+      {
+        "id": "G2",
+        "type": "choice",
+        "text": "Trình độ học vấn cao nhất bạn đã hoàn thành:",
+        "options": [
+          {
+            "value": "highschool",
+            "label": "Trung học phổ thông trở xuống"
+          },
+          {
+            "value": "college",
+            "label": "Trung cấp hoặc cao đẳng"
+          },
+          {
+            "value": "university",
+            "label": "Đại học"
+          },
+          {
+            "value": "postgraduate",
+            "label": "Sau đại học"
+          },
+          {
+            "value": "prefer_not",
+            "label": "Không muốn trả lời"
+          }
+        ]
+      },
+      {
+        "id": "G3",
+        "type": "choice",
+        "text": "Công việc hiện tại của bạn:",
+        "options": [
+          {
+            "value": "student",
+            "label": "Sinh viên"
+          },
+          {
+            "value": "office",
+            "label": "Nhân viên văn phòng"
+          },
+          {
+            "value": "public",
+            "label": "Cán bộ, công chức, viên chức"
+          },
+          {
+            "value": "self_employed",
+            "label": "Kinh doanh, buôn bán, làm tự do"
+          },
+          {
+            "value": "worker",
+            "label": "Công nhân, lao động phổ thông"
+          },
+          {
+            "value": "homemaker",
+            "label": "Nội trợ"
+          },
+          {
+            "value": "retired",
+            "label": "Đã nghỉ hưu"
+          },
+          {
+            "value": "unemployed",
+            "label": "Chưa có việc làm"
+          },
+          {
+            "value": "other",
+            "label": "Khác (vui lòng ghi rõ)"
+          }
+        ],
+        "other_id": "G3_OTHER"
+      },
+      {
+        "id": "G4",
+        "type": "choice",
+        "text": "Bạn đang sinh sống ở khu vực nào?",
+        "options": [
+          {
+            "value": "north",
+            "label": "Miền Bắc"
+          },
+          {
+            "value": "central",
+            "label": "Miền Trung và Tây Nguyên"
+          },
+          {
+            "value": "south",
+            "label": "Miền Nam"
+          },
+          {
+            "value": "prefer_not",
+            "label": "Không muốn trả lời"
+          }
+        ]
+      },
+      {
+        "id": "G5",
+        "type": "choice",
+        "text": "Trong một tháng gần đây, bạn sử dụng các công cụ AI (ví dụ ChatGPT, Gemini, Copilot, các ứng dụng tạo ảnh hoặc video bằng AI) với tần suất nào?",
+        "options": [
+          {
+            "value": "never",
+            "label": "Tôi chưa từng sử dụng"
+          },
+          {
+            "value": "not_recent",
+            "label": "Tôi đã từng dùng, nhưng không dùng trong một tháng gần đây"
+          },
+          {
+            "value": "monthly",
+            "label": "Vài lần trong tháng"
+          },
+          {
+            "value": "weekly",
+            "label": "Vài lần mỗi tuần"
+          },
+          {
+            "value": "daily",
+            "label": "Hằng ngày"
+          }
+        ]
+      },
+      {
+        "id": "G6",
+        "type": "scale",
+        "text": "Bạn thấy mình quen thuộc với công nghệ AI ở mức nào?",
+        "min": 1,
+        "max": 5,
+        "left": "Hoàn toàn không quen thuộc",
+        "right": "Rất quen thuộc"
+      }
+    ],
+    "h": [
+      {
+        "id": "AI1",
+        "type": "scale",
+        "text": "Tôi tin rằng AI sẽ cải thiện cuộc sống của tôi.",
+        "min": 1,
+        "max": 10
+      },
+      {
+        "id": "AI2",
+        "type": "scale",
+        "text": "Tôi tin rằng AI sẽ cải thiện công việc (hoặc việc học) của tôi.",
+        "min": 1,
+        "max": 10
+      },
+      {
+        "id": "AI3",
+        "type": "scale",
+        "text": "Tôi nghĩ mình sẽ sử dụng công nghệ AI trong tương lai.",
+        "min": 1,
+        "max": 10
+      },
+      {
+        "id": "AI4",
+        "type": "scale",
+        "text": "Tôi nghĩ công nghệ AI là điều tích cực đối với nhân loại.",
+        "min": 1,
+        "max": 10
+      }
+    ]
+  }
+}
