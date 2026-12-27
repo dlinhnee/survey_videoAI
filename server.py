@@ -2,10 +2,10 @@
 import logging,re,secrets
 from urllib.parse import urlparse
 from fastapi import FastAPI,Request,Response,HTTPException,Depends
-from fastapi.responses import FileResponse,JSONResponse
+from fastapi.responses import FileResponse,JSONResponse,RedirectResponse
 from fastapi.security import HTTPBasic,HTTPBasicCredentials
 from fastapi.encoders import jsonable_encoder
-from settings import ROOT,load_settings,PHASES
+from settings import ROOT,load_settings,PHASES,on_vercel
 from instrument import load_config,display_questions
 from storage import Database
 from study import Study,SurveyError
@@ -94,6 +94,10 @@ def create_app(settings=None):
         if p['config_revision']!=rev:
             from instrument import file_hash
             if file_hash(path)!=path.stem:raise HTTPException(503,'Video của phiên không còn đúng phiên bản.')
+        if on_vercel():
+            # Only the assigned clip is returned. CDN routes contain no brand/condition identifiers.
+            # The hash-named file is a public asset; never put participant data in public/.
+            return RedirectResponse('/media/'+name,status_code=307,headers={'Cache-Control':'private, no-store'})
         return FileResponse(path,media_type='video/mp4',headers={'Cache-Control':'private, no-store','Accept-Ranges':'bytes'})
     @app.post('/api/withdraw')
     def withdraw(req:Request,res:Response,body:dict):

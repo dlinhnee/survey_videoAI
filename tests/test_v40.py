@@ -25,7 +25,10 @@ class Flow(unittest.TestCase):
     def values(self,stage,cell=None):
         d={}
         for q in self.cfg['groups'][stage]:
-            if q['type']=='scale':d[q['id']]=q['max']
+            if q['id']=='BR1' and cell:
+                brand=self.cfg['stimuli'][cell.rsplit('_',1)[0]]['brand']
+                d[q['id']]=next(o['value'] for o in q['options'] if brand_ok(o['value'],brand))
+            elif q['type']=='scale':d[q['id']]=q['max']
             elif q['type']=='text':d[q['id']]=self.cfg['stimuli'][cell.rsplit('_',1)[0]]['brand'] if cell else 'Không nhớ'
             else:d[q['id']]=q['options'][0]['value']
         if stage=='b_age':d['AGE']='18_24'
@@ -46,7 +49,11 @@ class Flow(unittest.TestCase):
     def test_instrument(self):
         self.assertEqual(len(all_questions(self.cfg)),39)
         self.assertEqual([q['id'] for q in self.cfg['groups']['f']],['BR1','MC1','MC2'])
-        self.assertEqual(self.cfg['groups']['f'][0]['type'],'text')
+        br=self.cfg['groups']['f'][0]
+        self.assertEqual(br['type'],'choice')
+        self.assertEqual(len(br['options']),3)
+        for product in self.cfg['stimuli'].values():
+            self.assertEqual(sum(brand_ok(o['value'],product['brand']) for o in br['options']),1)
         self.assertTrue('thương hiệu' in self.cfg['sections']['ba']['instructions'])
         self.assertTrue(all(x not in self.cfg['sections']['ba']['instructions'] for x in ('NORD','LX','Nét Việt')))
         self.assertFalse('ATT1' in [q['id'] for q in all_questions(self.cfg)])
