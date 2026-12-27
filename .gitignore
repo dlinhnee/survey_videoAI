@@ -1,0 +1,17 @@
+settings.local.toml
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+data/
+*.sqlite*
+*.db
+*.csv
+*.xlsx
+*.pem
+*.key
+.streamlit/*secrets*.toml
+.DS_Store

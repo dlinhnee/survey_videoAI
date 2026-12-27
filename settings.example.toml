@@ -1,0 +1,13 @@
+# Copy to settings.local.toml; never commit the latter.
+db_mode = "tidb"
+survey_phase = "demo"
+secure_cookie = false
+admin_password = "REPLACE_WITH_RANDOM_PASSWORD_16_PLUS"
+target_per_cell = 75
+
+[database]
+host = "REPLACE_WITH_TIDB_HOST"
+port = 4000
+user = "REPLACE_WITH_TIDB_USER"
+password = "REPLACE_WITH_TIDB_PASSWORD"
+name = "ai_survey_streamlit_db"
