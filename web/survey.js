@@ -59,7 +59,7 @@ function playerView(s){
 }
 function render(s){
  state=s;pending=false;page.replaceChildren();page.className='card'+(s.stage==='consent'?' intro':'');
- demo.hidden=s.phase!=='demo';progress.hidden=!s.progress;withdraw.hidden=!s.can_withdraw;
+ demo.hidden=true;progress.hidden=!s.progress;withdraw.hidden=!s.can_withdraw;
  if(s.progress){const [n,name]=s.progress;document.querySelector('#step-name').textContent=name;document.querySelector('#step-count').textContent=n+'/9';document.querySelector('#bar').style.width=(n/9*100)+'%';}
  if(s.stage==='consent'){page.append(el('h1',s.title));appendLines(page,s.introduction);if(s.research_contact)page.append(el('p','Liên hệ: '+s.research_contact,'help'));formView(s);}
  else if(s.stage==='video'){page.append(el('h1',s.title),el('p',s.instructions,'instruction'));playerView(s);}
