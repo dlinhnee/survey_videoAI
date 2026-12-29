@@ -358,22 +358,22 @@
       {
         "id": "BR1",
         "type": "choice",
-        "text": "Video vừa rồi quảng cáo cho thương hiệu nào?",
+        "text": "Video này quảng cáo cho sản phẩm nào?",
         "options": [
           {
             "value": "NORD",
-            "label": "NORD"
+            "label": "A. Bình giữ nhiệt - NORD"
           },
           {
             "value": "LX",
-            "label": "LX"
+            "label": "B. Loa Bluetooth - LX"
           },
           {
             "value": "Nét Việt",
-            "label": "Nét Việt"
+            "label": "C. Túi canvas - Nét Việt"
           }
         ],
-        "shuffle_first": 3
+        "shuffle_first": 0
       },
       {
         "id": "MC1",
@@ -618,24 +618,24 @@
       "brand": "NORD",
       "product": "Bình giữ nhiệt",
       "files": {
-        "A": "887d3d9e14ad25cc80ee35529f571b6e9dfb25af5504c06cec6a3b960161391e.mp4",
-        "B": "4e461dabdfcaccc692e445b709ba6b62f1920ea4f2a05de9a181df5487ba5543.mp4"
+        "A": "ba515cbb683500e1d043377bde74840b51d89186217e6dd4e574c8d5701c0444.mp4",
+        "B": "93baa27927b81b0dfc41b179ab5103d87d801da74a4503e1cfe0dc731e55afc1.mp4"
       }
     },
     "lx": {
       "brand": "LX",
       "product": "Loa Bluetooth",
       "files": {
-        "A": "81b589669587bfecda63eda76de440d3194bea61f6672e2afcece87cfad27513.mp4",
-        "B": "5bfd24d0a69630ffb378c95e3729e0a6d17db20e1c6740b4f63fa37ba13e6dd5.mp4"
+        "A": "af23e0577f2982b7a10876f1ff6d40094a410209e39e26c1b83c9f58d32dd190.mp4",
+        "B": "c17222bd7d6ce8e52b91eab523f608407e1709ac35845713a85be6719e995941.mp4"
       }
     },
     "netviet": {
       "brand": "Nét Việt",
       "product": "Túi tote",
       "files": {
-        "A": "8519cf431e10c30565c3db53d90fb3f2a588c6c70709e550557a978d32f332c0.mp4",
-        "B": "fb8c8e2bae8f45832f8bdaccbf3638af5df4581a0f1f89a02a15d89019ed04d3.mp4"
+        "A": "d557da393ea59962f2c62edb797b0022984bb7ddc5f8cff430d9f6a7cc8d44b0.mp4",
+        "B": "f9bab8409e5a10729db5e205d13458ad01a7b4c2d7a0cb28654e4844b08fc82f.mp4"
       }
     }
   },
